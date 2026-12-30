@@ -72,7 +72,7 @@ export default function InstallPrompt({ t }) {
     >
       <div className="flex items-start gap-4">
         <img
-          src="/icons/icon-192.png"
+          src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
           alt=""
           width="48"
           height="48"

@@ -211,7 +211,7 @@ export default function App() {
             className="flex shrink-0 items-center gap-2 sm:gap-2.5 rounded-xl text-left focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30"
           >
             <img
-              src="/icons/icon-192.png"
+              src={`${import.meta.env.BASE_URL}icons/icon-192.png`}
               alt=""
               width="40"
               height="40"
