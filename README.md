@@ -1,4 +1,11 @@
-# AI-Powered Sinhala, Tamil and English Scam Message Detection and Awareness System
+# Scam Detector
+
+**[Download the Android APK](https://github.com/chanuka4747/scam-detector/releases/download/v1.0.0-debug/Scam-Detector-v1.0.0-debug.apk)**
+
+This debug build requires Android 8.0 or later. Open the downloaded file on
+your phone and follow the installation prompts. Manual checks run on the
+device. SMS monitoring is optional. Screenshot recognition downloads language
+data on first use. Server feedback is unavailable in this build.
 
 A trilingual (Sinhala / Tamil / English) web-based **decision-support prototype** that helps
 users assess suspicious SMS and messaging-app messages. Paste a message or upload
@@ -50,7 +57,7 @@ See [DEMO.md](DEMO.md) for a 2-minute ICT Expo demo script.
 | FR06 | Show contributing indicators | Each indicator lists category, matched fragment (highlighted in the message), weight and trilingual explanation |
 | FR07 | Safe guidance | Category-specific trilingual guidance (verify via official channels, never share OTPs, …) |
 | FR08 | Never open user URLs | URLs are analyzed by syntax only — never fetched |
-| FR09 | Sinhala + English UI | Full UI toggle (EN / සිංහල / தமிழ்); proposal languages plus Tamil extension, all strings in all three languages |
+| FR09 | Sinhala + English UI | Language selector for English, Sinhala and Tamil |
 | FR10 | Clear submitted content | Clear button resets text, image, result and feedback |
 | FR11 | Optional feedback | 1–5 star rating + comment (`POST /feedback`) |
 | FR12 | Admin manages rules | API-key-protected `/admin/rules` CRUD; edits affect analysis immediately; admins never see user submissions |
@@ -83,17 +90,6 @@ hairline dividers, generous spacing: slim app bar,
 
 ## Architecture
 
-For an Android debug build on Windows, install JDK 21+, Android SDK Platform
-37 and Build Tools 36, then set `ANDROID_HOME`. From `frontend`, run
-`npm ci` followed by `npm run android:debug`. The APK is generated in
-`android/app/build/outputs/apk/debug/`.
-
-Android uses local analysis by default. To enable server rules and feedback,
-set `VITE_ANDROID_API_URL` to the HTTPS FastAPI base URL before building.
-Include `https://localhost` in the backend's `CORS_ORIGINS` list for the
-Capacitor WebView. With this setting, manual checks send text to that server.
-SMS monitoring runs locally.
-
 ```
 User ──► React + Tailwind UI (Vite)  ── installable PWA + Capacitor Android
             │  paste text / screenshot ─► tesseract.js OCR (tam+sin+eng) ─► user corrects text
@@ -119,13 +115,10 @@ Raw messages and screenshots are **not stored**. Uploads are validated
   `advance_payment`, `credential_request`, `prize_lottery`, `impersonation`,
   `suspicious_job_offer`, `suspicious_link`, plus Sri Lanka-specific patterns
   (bank account frozen, courier/customs fee, Dialog/Mobitel prize, job
-  registration fee, loan approval fee). Patterns cover English, Singlish
-  (e.g. *salli ewanna*, *ikmanata*, *dinna*, *bankuwa*), Sinhala script
-  (e.g. මුදල් එවන්න, ඉක්මනින්, ගිණුම අත්හිටුවා) and Tamil script (e.g.
-  பணத்தை அனுப்பவும், உடனடியாக, வங்கிக் கணக்கு முடக்கப்பட்டுள்ளது). Tamil
-  patterns require scam context (request verb, named upfront fee, prize-win
-  claim, account threat, etc.), so a genuine Tamil OTP warning using
-  வேண்டாம் ("do not") does not fire the credential rule.
+  registration fee, loan approval fee). Patterns cover English, romanized
+  Sinhala, Sinhala script and Tamil script. Tamil patterns require scam
+  context such as a payment request, advance fee, prize claim or account
+  threat. A warning against sharing an OTP should not trigger the credential rule.
 - URL traits are scored separately, syntax only: shorteners (bit.ly, tinyurl…),
   IP-address hosts, lookalike brand domains (e.g. `boc-secure.xyz` vs official
   `boc.lk`), punycode (`xn--`), `http://`, excessive subdomains.
@@ -229,15 +222,20 @@ The same React build is wrapped as a native Android app with Capacitor
 (`frontend/capacitor.config.ts`, appId `lk.ac.ict.scamdetector`, app name
 "Scam Detector"; the `frontend/android/` project is already generated and
 `npx cap sync` verified). Inside the APK there is no backend URL, so analysis
-uses the on-device detector — the phone app is fully functional offline.
+uses the on-device detector. Screenshot OCR requires a connection on first use.
 
-Building the APK needs **Android Studio** (which provides the JDK + Android
-SDK; no prebuilt APK is included — build it on your machine). The pre-Tamil
-Kotlin sources were compile-checked during earlier development; the Tamil
-Kotlin changes (generated rules, `explanationTa`, Tamil notification text)
-were code-reviewed and `npx cap sync android` verified, but no JDK/Android
-SDK is available in the current environment, so the full Gradle APK build
-and Kotlin compilation must still be done in Android Studio:
+For an Android debug build on Windows, install JDK 21+, Android SDK Platform
+37 and Build Tools 36, then set `ANDROID_HOME`. From `frontend`, run
+`npm ci` followed by `npm run android:debug`. The APK is generated in
+`android/app/build/outputs/apk/debug/`.
+
+Android uses local analysis by default. To enable server rules and feedback,
+set `VITE_ANDROID_API_URL` to the HTTPS FastAPI base URL before building.
+Include `https://localhost` in the backend's `CORS_ORIGINS` list for the
+Capacitor WebView. With this setting, manual checks send text to that server.
+SMS monitoring runs locally.
+
+To build using Android Studio, run the following commands:
 
 ```bash
 cd frontend
@@ -274,10 +272,8 @@ the SMS permission, every incoming SMS is checked **on the phone itself**
    `scripts/generate_kotlin_rules.py` (same scoring bands, credential
    override and URL-syntax traits; URLs are never fetched) — scores the
    message.
-3. **Moderate/high risk:** a trilingual notification ("Possible scam SMS" /
-   "විය හැකි වංචා SMS එකක්" / "மோசடி SMS ஆக இருக்கலாம்", in the language
-   selected in the app) warns the
-   user not to send money or share OTP/PIN codes; tapping it opens the app.
+3. **Moderate/high risk:** a notification in the selected language warns the
+   user not to send money or share OTP/PIN codes. Tapping it opens the app.
    The warning is also listed in the app's SMS auto-detection panel.
    **Low risk:** nothing happens — no notification, nothing stored.
 
@@ -355,10 +351,9 @@ Tamil prize sample scoring high, the Tamil credential override, and
 legitimate Tamil OTP/balance messages scoring low), scoring boundaries
 (19/20, 49/50), the credential-request override, URL traits, insufficient
 evidence, upload validation (413/415/503), feedback validation, and admin
-auth/CRUD including an edited rule changing `/analyze` output. The full
-Gradle APK build is done in Android Studio (see above); no JDK/Android SDK
-is available in the current environment to compile the Tamil Kotlin changes
-here.
+auth/CRUD including an edited rule changing `/analyze` output. The Android
+debug build passed signature verification. The Kotlin and JavaScript detectors
+matched the Python risk category and score for all 49 samples.
 
 ### Evaluation results (actual run)
 
@@ -412,10 +407,8 @@ needed for meaningful evaluation (proposal §16–17).
 - PWA installation requires HTTPS (or localhost). Offline analysis uses the
   seed rules built into the frontend; server-side admin rule changes apply
   only to online analysis until the frontend is rebuilt.
-- The Capacitor APK must be built with Android Studio on a machine with the
-  JDK/Android SDK; no prebuilt APK is included. SMS auto-detection works
-  only in that Android APK (not in the browser/PWA), only for SMS (not
-  WhatsApp/Messenger), and its `RECEIVE_SMS` permission makes Play Store
+- SMS auto-detection works only for SMS in the Android APK. Its
+  `RECEIVE_SMS` permission makes Play Store
   distribution restricted — demo/sideload use (see above).
 - Contact page: the email shown is the app owner's; the phone number is a
   placeholder (`frontend/src/components/appInfo.js`) to replace with a real

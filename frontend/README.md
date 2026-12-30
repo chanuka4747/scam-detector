@@ -1,8 +1,8 @@
 # Scam Detector — Frontend
 
-Bilingual (English / සිංහල) React + Vite + Tailwind CSS frontend for the
-AI-Powered Sinhala and English Scam Message Detection and Awareness System.
-Screenshot OCR runs in the browser with tesseract.js (`sin+eng`, lazy-loaded;
+Trilingual (English / Sinhala / Tamil) React + Vite + Tailwind CSS frontend
+for the Scam Detector web and Android apps.
+Screenshot OCR runs in the browser with tesseract.js (`tam+sin+eng`, lazy-loaded;
 language data is downloaded from a CDN on first use).
 
 ## Commands

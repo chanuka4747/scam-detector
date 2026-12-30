@@ -45,9 +45,9 @@ explanation aloud, then the safe guidance: verify through the bank's official
 number, never share an OTP.
 
 **0:50 – Sinhala / Singlish / Tamil + language toggle (30 s)**
-Switch the interface to **සිංහල**. Click the **Singlish scam** sample
+Switch the interface to **Sinhala**. Click the **Singlish scam** sample
 (prize + advance payment in romanized Sinhala), analyze, and show that the
-explanations and guidance appear in Sinhala. Then switch to **தமிழ்**, click
+explanations and guidance appear in Sinhala. Then switch to **Tamil**, click
 the **Tamil scam** sample (Dialog prize + upfront registration fee), analyze,
 and show the Tamil explanations and guidance. Emphasize: detection covers
 English, Sinhala script, Singlish and Tamil script, because real messages
