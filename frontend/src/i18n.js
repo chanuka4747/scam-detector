@@ -107,8 +107,6 @@ export const translations = {
     smsGuardTitle: 'SMS auto-detection (Android)',
     smsGuardDescription:
       'When this is on, incoming SMS messages are checked automatically on this phone, and you are warned about suspicious ones. Nothing is uploaded, and full messages are never stored — for warnings, only the sender, time, risk and a short masked snippet are kept on this device.',
-    smsGuardWebNote:
-      'SMS auto-detection needs the Android app — install the APK to have incoming SMS checked automatically. Manual checking above works everywhere.',
     smsGuardToggleLabel: 'Automatically check incoming SMS',
     smsGuardOn: 'On',
     smsGuardOff: 'Off',
@@ -178,7 +176,6 @@ export const translations = {
       'Explanations and guidance in English, Sinhala and Tamil',
       'Installable app (PWA) for your home screen',
       'Works offline — analysis runs on your device',
-      'SMS auto-detection with warnings in the Android app',
       'Recent-check history kept only on your device, with masked snippets',
     ],
     aboutDeveloperTitle: 'Developer',
@@ -241,6 +238,7 @@ export const translations = {
         body: 'Your recent checks are kept only on this device, and only as the time, the risk result and a short masked snippet — never the full message. You can clear the history at any time.',
       },
       {
+        smsOnly: true,
         title: 'SMS permission (Android app only)',
         body: 'SMS auto-detection exists only in the Android app and only if you turn it on and grant the SMS permission. Incoming SMS messages are then checked on the device itself; nothing is uploaded. For warnings, only the sender, time, risk and a short masked snippet are kept on the device. You can turn auto-detection off at any time.',
       },
@@ -266,11 +264,12 @@ export const translations = {
       },
       {
         q: 'How do I install the app?',
-        a: 'Android (Chrome): tap the ⋮ menu, then “Install app” or “Add to Home screen”.\niPhone (Safari): tap Share, then “Add to Home Screen”.\nThe installed app opens full-screen and works offline. On Android you can also install the APK version, which adds SMS auto-detection.',
+        a: 'Android (Chrome): tap the ⋮ menu, then “Install app” or “Add to Home screen”.\niPhone (Safari): tap Share, then “Add to Home Screen”.\nThe installed app opens full-screen and works offline.',
       },
       {
+        smsOnly: true,
         q: 'How do I enable SMS auto-detection?',
-        a: 'SMS auto-detection is available only in the Android app (APK), not in the browser or installed web app. Open the app, find the “SMS auto-detection” panel on the Home page, grant the SMS permission (and notifications, so you can be alerted), then turn the toggle on. Incoming SMS messages are then checked automatically on your phone, and suspicious ones appear as warnings.',
+        a: 'SMS auto-detection is available only in the Android app (APK), not in the browser or installed web app. Open the app, find the “SMS auto-detection” panel on the History page, grant the SMS permission (and notifications, so you can be alerted), then turn the toggle on. Incoming SMS messages are then checked automatically on your phone, and suspicious ones appear as warnings.',
       },
       {
         q: 'What do Low, Moderate, High and Insufficient evidence mean?',
@@ -461,8 +460,6 @@ export const translations = {
     smsGuardTitle: 'ස්වයංක්‍රීය SMS පරීක්ෂාව (Android)',
     smsGuardDescription:
       'මෙය ක්‍රියාත්මක කළ විට, ලැබෙන SMS පණිවිඩ මෙම දුරකථනයේදීම ස්වයංක්‍රීයව පරීක්ෂා කර, සැක සහිත පණිවිඩ ගැන ඔබට අනතුරු අඟවනු ලැබේ. කිසිවක් උඩුගත කරනු නොලැබේ, තවද සම්පූර්ණ පණිවිඩ කිසිවිටෙක ගබඩා කරනු නොලැබේ — අනතුරු ඇඟවීම් සඳහා තබා ගනුයේ යවන්නා, වේලාව, අවදානම සහ කෙටි ආවරණය කළ කොටසක් පමණි, ඒවා ද මෙම උපාංගයේමය.',
-    smsGuardWebNote:
-      'SMS ස්වයංක්‍රීය පරීක්ෂාව සඳහා Android යෙදුම අවශ්‍ය වේ — ලැබෙන SMS ස්වයංක්‍රීයව පරීක්ෂා කර ගැනීමට APK එක ස්ථාපනය කරන්න. ඉහතින් ඔබම පණිවිඩ පරීක්ෂා කිරීම සෑම තැනකම ක්‍රියාත්මක වේ.',
     smsGuardToggleLabel: 'ලැබෙන SMS ස්වයංක්‍රීයව පරීක්ෂා කරන්න',
     smsGuardOn: 'ක්‍රියාත්මකයි',
     smsGuardOff: 'අක්‍රියයි',
@@ -531,7 +528,6 @@ export const translations = {
       'ඉංග්‍රීසි, සිංහල සහ දෙමළ භාෂාවලින් පැහැදිලි කිරීම් සහ මග පෙන්වීම',
       'ඔබේ මුල් තිරය සඳහා ස්ථාපනය කළ හැකි යෙදුමක් (PWA)',
       'අන්තර්ජාලය නොමැතිව ක්‍රියාත්මක වේ — විශ්ලේෂණය ඔබේ උපාංගයේදීම සිදු වේ',
-      'Android යෙදුමේ අනතුරු ඇඟවීම් සහිත ස්වයංක්‍රීය SMS පරීක්ෂාව',
       'ආවරණය කළ කෙටි කොටස් සමඟ, ඔබේ උපාංගයේ පමණක් තබා ගන්නා මෑත පරීක්ෂා ඉතිහාසය',
     ],
     aboutDeveloperTitle: 'සංවර්ධකයා',
@@ -594,6 +590,7 @@ export const translations = {
         body: 'ඔබේ මෑත පරීක්ෂා තබා ගනුයේ මෙම උපාංගයේ පමණි, ඒවා ද වේලාව, අවදානම් ප්‍රතිඵලය සහ කෙටි ආවරණය කළ කොටසක් ලෙස පමණි — සම්පූර්ණ පණිවිඩය කිසිවිටෙක නොවේ. ඕනෑම වේලාවක ඔබට ඉතිහාසය මකා දැමිය හැක.',
       },
       {
+        smsOnly: true,
         title: 'SMS අවසරය (Android යෙදුමේ පමණි)',
         body: 'ස්වයංක්‍රීය SMS පරීක්ෂාව ඇත්තේ Android යෙදුමේ පමණි, ඒ ද ඔබ එය ක්‍රියාත්මක කර SMS අවසරය දුන්නේ නම් පමණි. එවිට ලැබෙන SMS පණිවිඩ උපාංගයේදීම පරීක්ෂා කරනු ලැබේ; කිසිවක් උඩුගත කරනු නොලැබේ. අනතුරු ඇඟවීම් සඳහා තබා ගනුයේ යවන්නා, වේලාව, අවදානම සහ කෙටි ආවරණය කළ කොටසක් පමණි, ඒවා ද උපාංගයේමය. ඕනෑම වේලාවක ඔබට ස්වයංක්‍රීය පරීක්ෂාව අක්‍රිය කළ හැක.',
       },
@@ -619,11 +616,12 @@ export const translations = {
       },
       {
         q: 'මම යෙදුම ස්ථාපනය කරන්නේ කෙසේද?',
-        a: 'Android (Chrome): ⋮ මෙනුව තට්ටු කර, “Install app” හෝ “Add to Home screen” තෝරන්න.\niPhone (Safari): Share තට්ටු කර, “Add to Home Screen” තෝරන්න.\nස්ථාපනය කළ යෙදුම සම්පූර්ණ තිරයෙන් විවෘත වන අතර අන්තර්ජාලය නොමැතිව ද ක්‍රියා කරයි. Android හිදී, ස්වයංක්‍රීය SMS පරීක්ෂාව එක් කරන APK සංස්කරණය ද ස්ථාපනය කළ හැක.',
+        a: 'Android (Chrome): ⋮ මෙනුව තට්ටු කර, “Install app” හෝ “Add to Home screen” තෝරන්න.\niPhone (Safari): Share තට්ටු කර, “Add to Home Screen” තෝරන්න.\nස්ථාපනය කළ යෙදුම සම්පූර්ණ තිරයෙන් විවෘත වන අතර අන්තර්ජාලය නොමැතිව ද ක්‍රියා කරයි.',
       },
       {
+        smsOnly: true,
         q: 'මම ස්වයංක්‍රීය SMS පරීක්ෂාව ක්‍රියාත්මක කරන්නේ කෙසේද?',
-        a: 'ස්වයංක්‍රීය SMS පරීක්ෂාව ලබා ගත හැක්කේ Android යෙදුමේ (APK) පමණි; බ්‍රවුසරයේ හෝ ස්ථාපනය කළ වෙබ් යෙදුමේ එය නැත. යෙදුම විවෘත කර, මුල් පිටුවේ “ස්වයංක්‍රීය SMS පරීක්ෂාව” පැනලය සොයා, SMS අවසරය දෙන්න (ඔබට දැනුම් දිය හැකි වන පරිදි දැනුම්දීම් අවසරය ද දෙන්න), ඉන්පසු එය ක්‍රියාත්මක කරන්න. එවිට ලැබෙන SMS පණිවිඩ ඔබේ දුරකථනයේදීම ස්වයංක්‍රීයව පරීක්ෂා කරන අතර, සැක සහිත පණිවිඩ අනතුරු ඇඟවීම් ලෙස දිස් වේ.',
+        a: 'ස්වයංක්‍රීය SMS පරීක්ෂාව ලබා ගත හැක්කේ Android යෙදුමේ (APK) පමණි; බ්‍රවුසරයේ හෝ ස්ථාපනය කළ වෙබ් යෙදුමේ එය නැත. යෙදුම විවෘත කර, ඉතිහාස පිටුවේ “ස්වයංක්‍රීය SMS පරීක්ෂාව” පැනලය සොයා, SMS අවසරය දෙන්න (ඔබට දැනුම් දිය හැකි වන පරිදි දැනුම්දීම් අවසරය ද දෙන්න), ඉන්පසු එය ක්‍රියාත්මක කරන්න. එවිට ලැබෙන SMS පණිවිඩ ඔබේ දුරකථනයේදීම ස්වයංක්‍රීයව පරීක්ෂා කරන අතර, සැක සහිත පණිවිඩ අනතුරු ඇඟවීම් ලෙස දිස් වේ.',
       },
       {
         q: 'අඩු, මධ්‍යම, ඉහළ අවදානම සහ ප්‍රමාණවත් සාක්ෂි නොමැත යන්නෙන් අදහස් වන්නේ කුමක්ද?',
@@ -818,8 +816,6 @@ export const translations = {
     smsGuardTitle: 'SMS தானியங்கு கண்டறிதல் (Android)',
     smsGuardDescription:
       'இது இயக்கத்தில் இருக்கும்போது, வரும் SMS செய்திகள் இந்தத் தொலைபேசியில் தானாகவே சரிபார்க்கப்பட்டு, சந்தேகத்திற்குரியவை குறித்து உங்களுக்கு எச்சரிக்கப்படும். எதுவும் பதிவேற்றப்படுவதில்லை, முழுச் செய்திகளும் ஒருபோதும் சேமிக்கப்படுவதில்லை — எச்சரிக்கைகளுக்கு, அனுப்புநர், நேரம், அபாயம் மற்றும் குறுகிய மறைக்கப்பட்ட பகுதி மட்டுமே இந்தச் சாதனத்தில் வைக்கப்படுகிறது.',
-    smsGuardWebNote:
-      'SMS தானியங்கு கண்டறிதலுக்கு Android செயலி தேவை — வரும் SMS தானாகச் சரிபார்க்கப்பட APK ஐ நிறுவவும். மேலே உள்ள கைமுறைச் சரிபார்ப்பு எங்கும் செயல்படும்.',
     smsGuardToggleLabel: 'வரும் SMS ஐத் தானாகச் சரிபார்க்கவும்',
     smsGuardOn: 'இயக்கத்தில்',
     smsGuardOff: 'அணைக்கப்பட்டுள்ளது',
@@ -891,7 +887,6 @@ export const translations = {
       'ஆங்கிலம், சிங்களம் மற்றும் தமிழில் விளக்கங்கள் மற்றும் வழிகாட்டுதல்',
       'உங்கள் முகப்புத் திரைக்கான நிறுவக்கூடிய செயலி (PWA)',
       'ஆஃப்லைனில் செயல்படும் — பகுப்பாய்வு உங்கள் சாதனத்தில் இயங்கும்',
-      'Android செயலியில் எச்சரிக்கைகளுடன் SMS தானியங்கு கண்டறிதல்',
       'மறைக்கப்பட்ட பகுதிகளுடன், உங்கள் சாதனத்தில் மட்டுமே வைக்கப்படும் சமீபத்திய சரிபார்ப்பு வரலாறு',
     ],
     aboutDeveloperTitle: 'உருவாக்குநர்',
@@ -954,6 +949,7 @@ export const translations = {
         body: 'உங்கள் சமீபத்திய சரிபார்ப்புகள் இந்தச் சாதனத்தில் மட்டுமே, நேரம், அபாய முடிவு மற்றும் குறுகிய மறைக்கப்பட்ட பகுதியாக மட்டுமே வைக்கப்படுகின்றன — முழுச் செய்தியும் ஒருபோதும் அல்ல. வரலாற்றை எப்போது வேண்டுமானாலும் அழிக்கலாம்.',
       },
       {
+        smsOnly: true,
         title: 'SMS அனுமதி (Android செயலியில் மட்டும்)',
         body: 'SMS தானியங்கு கண்டறிதல் Android செயலியில் மட்டுமே உள்ளது, அதுவும் நீங்கள் அதை இயக்கி SMS அனுமதியை வழங்கினால் மட்டுமே. வரும் SMS செய்திகள் சாதனத்திலேயே சரிபார்க்கப்படுகின்றன; எதுவும் பதிவேற்றப்படுவதில்லை. எச்சரிக்கைகளுக்கு, அனுப்புநர், நேரம், அபாயம் மற்றும் குறுகிய மறைக்கப்பட்ட பகுதி மட்டுமே சாதனத்தில் வைக்கப்படுகிறது. தானியங்கு கண்டறிதலை எப்போது வேண்டுமானாலும் அணைக்கலாம்.',
       },
@@ -980,9 +976,10 @@ export const translations = {
       },
       {
         q: 'செயலியை எவ்வாறு நிறுவுவது?',
-        a: 'Android (Chrome): ⋮ மெனுவைத் தட்டி, “Install app” அல்லது “Add to Home screen” என்பதைத் தேர்ந்தெடுக்கவும்.\niPhone (Safari): Share ஐத் தட்டி, “Add to Home Screen” என்பதைத் தேர்ந்தெடுக்கவும்.\nநிறுவப்பட்ட செயலி முழுத் திரையில் திறந்து ஆஃப்லைனில் செயல்படும். Android இல் SMS தானியங்கு கண்டறிதலைச் சேர்க்கும் APK பதிப்பையும் நிறுவலாம்.',
+        a: 'Android (Chrome): ⋮ மெனுவைத் தட்டி, “Install app” அல்லது “Add to Home screen” என்பதைத் தேர்ந்தெடுக்கவும்.\niPhone (Safari): Share ஐத் தட்டி, “Add to Home Screen” என்பதைத் தேர்ந்தெடுக்கவும்.\nநிறுவப்பட்ட செயலி முழுத் திரையில் திறந்து ஆஃப்லைனில் செயல்படும்.',
       },
       {
+        smsOnly: true,
         q: 'SMS தானியங்கு கண்டறிதலை எவ்வாறு இயக்குவது?',
         a: 'SMS தானியங்கு கண்டறிதல் Android செயலியில் (APK) மட்டுமே கிடைக்கும், உலாவியிலோ நிறுவப்பட்ட இணையச் செயலியிலோ அல்ல. செயலியைத் திறந்து, வரலாற்றுப் பக்கத்தில் “SMS தானியங்கு கண்டறிதல்” பலகத்தைக் கண்டறிந்து, SMS அனுமதியை வழங்கவும் (உங்களுக்கு எச்சரிக்க அறிவிப்புகளையும் வழங்கவும்), பின்னர் சுவிட்சை இயக்கவும். வரும் SMS செய்திகள் உங்கள் தொலைபேசியில் தானாகவே சரிபார்க்கப்படும், சந்தேகத்திற்குரியவை எச்சரிக்கைகளாகத் தோன்றும்.',
       },

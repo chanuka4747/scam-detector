@@ -2,11 +2,11 @@
 
 **[Open the web app](https://chanuka4747.github.io/scam-detector/)** · The hosted app checks messages on your device. Server feedback and admin controls require a separate FastAPI deployment.
 
-**[Download the Android APK](https://github.com/chanuka4747/scam-detector/releases/download/v1.0.0-debug/Scam-Detector-v1.0.0-debug.apk)**
+**[Download the Android APK](https://github.com/chanuka4747/scam-detector/releases/download/v1.0.1/Scam-Detector-v1.0.1-manual.apk)**
 
 This debug build requires Android 8.0 or later. Open the downloaded file on
 your phone and follow the installation prompts. Manual checks run on the
-device. SMS monitoring is optional. Screenshot recognition downloads language
+device. This APK does not request SMS or notification permissions. Screenshot recognition downloads language
 data on first use. Server feedback is unavailable in this build.
 
 A trilingual (Sinhala / Tamil / English) web-based **decision-support prototype** that helps
@@ -26,7 +26,7 @@ safe next steps.
 any browser — and it keeps working **offline**, analyzing messages on the
 device with a JavaScript port of the rule engine that is verified to match the
 Python backend exactly. An optional **Capacitor** wrapper packages the same
-build as a native Android APK. The Android app additionally offers opt-in
+build as a native Android APK. The separate SMS build additionally offers opt-in
 **SMS auto-detection**: when enabled, incoming SMS messages are checked on the
 phone itself and suspicious ones raise a notification warning (see
 "SMS auto-detection (Android app)" below). The app also includes full
@@ -229,7 +229,7 @@ uses the on-device detector. Screenshot OCR requires a connection on first use.
 For an Android debug build on Windows, install JDK 21+, Android SDK Platform
 37 and Build Tools 36, then set `ANDROID_HOME`. From `frontend`, run
 `npm ci` followed by `npm run android:debug`. The APK is generated in
-`android/app/build/outputs/apk/debug/`.
+`android/app/build/outputs/apk/manual/debug/`.
 
 Android uses local analysis by default. To enable server rules and feedback,
 set `VITE_ANDROID_API_URL` to the HTTPS FastAPI base URL before building.
@@ -248,11 +248,13 @@ npm run cap:open     # opens the project in Android Studio
 
 In Android Studio: let Gradle sync finish, then **Run ▶** on a connected
 phone/emulator, or **Build → Build App Bundle(s) / APK(s) → Build APK(s)**
-and install `android/app/build/outputs/apk/debug/app-debug.apk` on the phone
+and install `android/app/build/outputs/apk/manual/debug/app-manual-debug.apk` on the phone
 (allow "install from unknown sources" for a debug APK). For a release build,
 use **Build → Generate Signed App Bundle / APK** with your own keystore.
 
-## SMS auto-detection (Android app)
+## SMS auto-detection (separate Android build)
+
+The public APK is for manual checks. To build the optional SMS variant, run `npm run android:sms` on Windows or select `smsDebug` in Android Studio. The SMS variant requests sensitive permissions and may be blocked by Play Protect.
 
 > **Proposal scope note:** the original proposal deliberately put automatic
 > monitoring of private messages out of scope and listed a mobile app as a
@@ -303,7 +305,7 @@ In Android Studio: let Gradle sync finish (AGP 9 compiles the Kotlin
 sources with its built-in Kotlin support — no extra plugin needed), then
 **Run ▶** on a connected phone with USB debugging, or **Build → Build
 App Bundle(s) / APK(s) → Build APK(s)** and install
-`android/app/build/outputs/apk/debug/app-debug.apk` on the phone (allow
+`android/app/build/outputs/apk/sms/debug/app-sms-debug.apk` on the phone (allow
 "install from unknown sources" for a debug APK).
 
 To test auto-detection:
@@ -435,7 +437,7 @@ scam-detector/
 │                       src/detector/ on-device engine, src/components/pages/
 │                       About/Contact/Privacy/Help/Terms, capacitor.config.ts,
 │                       android/ Capacitor project (Kotlin SMS guard in
-│                       app/src/main/kotlin/.../scamdetector/), Dockerfile
+│                       app/src/sms/kotlin/.../scamdetector/), Dockerfile
 ├── scripts/            generate_js_rules.py (Python rules -> JS + parity data),
 │                       generate_kotlin_rules.py (Python rules -> Kotlin),
 │                       build_demo.py (single-file offline demo HTML)

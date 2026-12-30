@@ -26,7 +26,8 @@
     "check-parity": "node scripts/check-parity.mjs",
     "generate-rules": "../backend/.venv/bin/python ../scripts/generate_js_rules.py",
     "cap:sync": "npm run build && npx cap sync android",
-    "android:debug": "npm run cap:sync && cd android && gradlew.bat assembleDebug",
+    "android:debug": "npm run cap:sync && cd android && gradlew.bat assembleManualDebug",
+    "android:sms": "npm run cap:sync && cd android && gradlew.bat assembleSmsDebug",
     "cap:open": "npx cap open android",
     "cap:run": "npm run build && npx cap sync android && npx cap run android"
   },

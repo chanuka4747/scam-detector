@@ -1,3 +1,4 @@
+import { isSmsGuardNative } from '../../smsGuard.js';
 import { useState } from 'react';
 import Icon from '../icons.jsx';
 import { PageHeader } from './shared.jsx';
@@ -12,7 +13,7 @@ export default function HelpPage({ t }) {
 
       <div className="animate-fade-slide">
         <ul className="divide-y divide-slate-200/80 dark:divide-white/10">
-          {t.helpFaqs.map((faq, index) => {
+          {t.helpFaqs.filter((faq) => !faq.smsOnly || isSmsGuardNative()).map((faq, index) => {
             const open = openIndex === index;
             return (
               <li key={faq.q}>

@@ -6,7 +6,7 @@ FastAPI backend (and to the JavaScript port). To keep them in sync, this
 script reads ``backend/app/seed_rules.py`` and the constants in
 ``backend/app/detector.py`` and writes:
 
-* ``frontend/android/app/src/main/kotlin/lk/ac/ict/scamdetector/ScamRules.kt``
+* ``frontend/android/app/src/sms/kotlin/lk/ac/ict/scamdetector/ScamRules.kt``
   -- the ``ScamRule`` data class, the rule list and the URL-analysis
   constants used by ``ScamDetector.kt`` (hand-written, next to it).
 
@@ -73,7 +73,7 @@ OUT = (
     / "android"
     / "app"
     / "src"
-    / "main"
+    / "sms"
     / "kotlin"
     / "lk"
     / "ac"

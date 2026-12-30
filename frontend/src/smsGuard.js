@@ -22,7 +22,7 @@ import { Capacitor, registerPlugin } from '@capacitor/core';
 
 export function isSmsGuardNative() {
   try {
-    return Capacitor.isNativePlatform();
+    return Capacitor.isNativePlatform() && Capacitor.isPluginAvailable('SmsGuard');
   } catch {
     return false;
   }

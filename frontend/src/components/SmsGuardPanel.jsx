@@ -197,22 +197,7 @@ export default function SmsGuardPanel({ t, lang }) {
   }
 
   // Web/PWA: compact note, no plugin calls.
-  if (!native) {
-    return (
-      <section aria-label={t.smsGuardTitle} className="border-t border-slate-200 pt-10 first:border-0 first:pt-0 dark:border-white/10">
-        <h2 className="section-title">
-          <Icon
-            name="smartphone"
-            className="h-5 w-5 text-brand-600 dark:text-blue-400"
-          />
-          {t.smsGuardTitle}
-        </h2>
-        <p className="mt-2 leading-relaxed text-slate-600 dark:text-slate-300">
-          {t.smsGuardWebNote}
-        </p>
-      </section>
-    );
-  }
+  if (!native) return null;
 
   const isOn = enabled === true;
   const anyPermissionMissing =
