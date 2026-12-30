@@ -1,0 +1,105 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Minimal design system (v6): plain background, hairline dividers,
+   cards only where needed, generous spacing, larger type. One job
+   per screen — nothing piled up. */
+body {
+  @apply text-[17px] leading-relaxed text-slate-900 antialiased dark:text-slate-100;
+  font-family:
+    system-ui, -apple-system, 'Segoe UI', Roboto, 'Noto Sans',
+    'Noto Sans Sinhala', 'Noto Sans Tamil', Arial, sans-serif;
+  padding-bottom: env(safe-area-inset-bottom);
+  background: #ffffff;
+  min-height: 100vh;
+}
+
+.dark body {
+  background: #0b0f14;
+}
+
+.theme-ready body,
+.theme-ready body * {
+  transition:
+    background-color 0.2s ease,
+    border-color 0.2s ease,
+    color 0.2s ease;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+@layer components {
+  /* Formerly a boxed card; now just a plain section. Kept as a class
+     so every page inherits the calm look without dense boxes. */
+  .card,
+  .glass-card {
+    @apply bg-transparent;
+  }
+
+  .eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.14em] text-slate-500
+      dark:text-slate-400;
+  }
+
+  .icon-tile {
+    @apply inline-flex shrink-0 items-center justify-center rounded-full
+      bg-slate-100 p-2.5 text-slate-600
+      dark:bg-white/10 dark:text-slate-300;
+  }
+
+  .btn-primary {
+    @apply inline-flex min-h-[56px] items-center justify-center gap-2
+      rounded-full bg-blue-600 px-8 py-3.5 text-[17px] font-semibold
+      text-white transition duration-200 hover:bg-blue-700
+      active:scale-[0.99]
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40
+      disabled:cursor-not-allowed disabled:opacity-60
+      dark:bg-blue-500 dark:hover:bg-blue-400;
+  }
+
+  .btn-ghost {
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2
+      rounded-full px-5 py-3 font-semibold text-slate-600
+      ring-1 ring-slate-300 transition duration-200
+      hover:bg-slate-50 hover:text-slate-900 active:scale-[0.99]
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30
+      dark:text-slate-300 dark:ring-white/20
+      dark:hover:bg-white/5 dark:hover:text-white;
+  }
+
+  .btn-soft {
+    @apply inline-flex min-h-[48px] items-center justify-center gap-2
+      rounded-full bg-slate-100 px-5 py-2.5 font-semibold text-slate-800
+      transition duration-200 hover:bg-slate-200 active:scale-[0.99]
+      focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/30
+      dark:bg-white/10 dark:text-slate-100 dark:hover:bg-white/15;
+  }
+
+  .field {
+    @apply w-full rounded-2xl bg-slate-50 px-5 py-4 text-[17px]
+      leading-relaxed text-slate-900 ring-1 ring-slate-200
+      transition duration-200 placeholder:text-slate-400
+      focus:bg-white focus:outline-none focus:ring-2 focus:ring-blue-500
+      dark:bg-white/5 dark:text-slate-100 dark:ring-white/15
+      dark:placeholder:text-slate-500 dark:focus:bg-slate-950;
+  }
+
+  .section-title {
+    @apply text-lg font-bold tracking-tight text-slate-900 dark:text-white;
+  }
+
+  .mark-hit {
+    @apply rounded bg-amber-200 px-1 py-px font-semibold text-amber-950
+      dark:bg-amber-300;
+  }
+}

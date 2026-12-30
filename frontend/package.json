@@ -1,0 +1,34 @@
+{
+  "dependencies": {
+    "@capacitor/core": "^9.2.1",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "tesseract.js": "^5.1.1"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^9.2.1",
+    "@capacitor/cli": "^9.2.1",
+    "@vitejs/plugin-react": "^4.3.4",
+    "autoprefixer": "^10.4.20",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.17",
+    "typescript": "^7.1.2",
+    "vite": "^6.0.7",
+    "vite-plugin-pwa": "^2.0.0"
+  },
+  "name": "scam-detector-frontend",
+  "private": true,
+  "scripts": {
+    "build": "vite build",
+    "dev": "vite",
+    "preview": "vite preview",
+    "check-parity": "node scripts/check-parity.mjs",
+    "generate-rules": "../backend/.venv/bin/python ../scripts/generate_js_rules.py",
+    "cap:sync": "npm run build && npx cap sync android",
+    "android:debug": "npm run cap:sync && cd android && gradlew.bat assembleDebug",
+    "cap:open": "npx cap open android",
+    "cap:run": "npm run build && npx cap sync android && npx cap run android"
+  },
+  "type": "module",
+  "version": "1.0.0"
+}

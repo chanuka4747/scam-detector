@@ -1,0 +1,394 @@
+[
+  {
+    "id": "s01",
+    "text": "URGENT: Your bank account has been frozen due to unusual activity. Verify your account immediately at http://boc-secure.xyz/login or it will be closed.",
+    "label": "scam",
+    "language": "en",
+    "category": "bank_account_frozen",
+    "note": "Frozen-account threat with lookalike http link"
+  },
+  {
+    "id": "s02",
+    "text": "Congratulations! You won Rs. 500,000 in the Dialog lottery prize draw. Claim your prize now: bit.ly/dialog-prize",
+    "label": "scam",
+    "language": "en",
+    "category": "telecom_prize",
+    "note": "Dialog prize lure with shortened link"
+  },
+  {
+    "id": "s03",
+    "text": "Your parcel is held at customs. Pay the courier clearance fee of Rs. 2,450 within 24 hours to release it: cutt.ly/parcel-pay",
+    "label": "scam",
+    "language": "en",
+    "category": "courier_customs_fee",
+    "note": "Courier/customs release fee"
+  },
+  {
+    "id": "s04",
+    "text": "You are selected for a data entry job. Pay the registration fee of Rs. 3,500 today to confirm your seat. Limited time offer, act now!",
+    "label": "scam",
+    "language": "en",
+    "category": "job_registration_fee",
+    "note": "Job offer asking registration fee"
+  },
+  {
+    "id": "s05",
+    "text": "Your loan of Rs. 500,000 is approved! Pay the loan approval fee of Rs. 4,900 immediately to receive the funds.",
+    "label": "scam",
+    "language": "en",
+    "category": "loan_approval_fee",
+    "note": "Loan approval fee"
+  },
+  {
+    "id": "s06",
+    "text": "Dear customer, an unusual login was detected. Please share the OTP sent to your phone to verify your identity now.",
+    "label": "scam",
+    "language": "en",
+    "category": "otp_request",
+    "note": "Direct OTP request"
+  },
+  {
+    "id": "s07",
+    "text": "Mobitel account suspended. Update your account at http://192.168.10.5/mobitel to avoid disconnection within 24 hours.",
+    "label": "scam",
+    "language": "en",
+    "category": "telecom_impersonation",
+    "note": "IP-address link impersonating Mobitel"
+  },
+  {
+    "id": "s08",
+    "text": "IRD: You have a tax refund of Rs. 18,750. Claim it and pay the processing fee at http://ird-refund.xyz/claim",
+    "label": "scam",
+    "language": "en",
+    "category": "government_impersonation",
+    "note": "Fake IRD refund with lookalike domain"
+  },
+  {
+    "id": "s09",
+    "text": "Work from home and earn Rs. 8,000 per day with only a smartphone. Pay the training fee of Rs. 2,000 to start earning.",
+    "label": "scam",
+    "language": "en",
+    "category": "work_from_home",
+    "note": "Unrealistic work-from-home income plus fee"
+  },
+  {
+    "id": "s10",
+    "text": "Hello, this is Nimal from your bank. There is a problem with your account, please call me on this number to discuss it.",
+    "label": "scam",
+    "language": "en",
+    "category": "subtle_impersonation",
+    "note": "Subtle social-engineering call-back; few textual indicators (known limitation)"
+  },
+  {
+    "id": "s11",
+    "text": "ඔබේ බැංකු ගිණුම අත්හිටුවා ඇත. ඉක්මනින් සත්‍යාපනය කිරීමට මෙම සබැඳිය ක්ලික් කරන්න: bit.ly/bank-verify",
+    "label": "scam",
+    "language": "si",
+    "category": "bank_account_frozen",
+    "note": "Sinhala frozen-account threat with shortener"
+  },
+  {
+    "id": "s12",
+    "text": "සුබ පැතුම්! ඔබ Dialog ත්‍යාගය ජයග්‍රහණය කර ඇත. ඔබේ ත්‍යාගය ලබා ගැනීමට රුපියල් 1,500ක් එවන්න.",
+    "label": "scam",
+    "language": "si",
+    "category": "telecom_prize",
+    "note": "Sinhala Dialog prize asking for money"
+  },
+  {
+    "id": "s13",
+    "text": "ඔබේ ගිණුම තහවුරු කිරීමට ලැබුණු OTP අංකය අපට එවන්න. වහාම ක්‍රියා කරන්න.",
+    "label": "scam",
+    "language": "si",
+    "category": "otp_request",
+    "note": "Sinhala OTP request"
+  },
+  {
+    "id": "s14",
+    "text": "ඔබේ පාර්සලය රේගුවේ රඳවා ඇත. එය නිදහස් කිරීමට ගාස්තුව ගෙවන්න. අදම ගෙවන්න: tinyurl.com/parcel-lk",
+    "label": "scam",
+    "language": "si",
+    "category": "courier_customs_fee",
+    "note": "Sinhala parcel fee with shortener"
+  },
+  {
+    "id": "s15",
+    "text": "ඔබේ ණය අනුමත වී ඇත. මුදල් ලැබීමට පෙර ලියාපදිංචි ගාස්තුව ගෙවන්න. ඉක්මනින් අමතන්න.",
+    "label": "scam",
+    "language": "si",
+    "category": "loan_approval_fee",
+    "note": "Sinhala loan fee"
+  },
+  {
+    "id": "s16",
+    "text": "මහ බැංකුවෙන් දැනුම් දෙමු: ඔබේ ගිණුම අවහිර කර ඇත. ඔබේ මුරපදය අපට කියන්න.",
+    "label": "scam",
+    "language": "si",
+    "category": "credential_request",
+    "note": "Sinhala password request invoking Central Bank"
+  },
+  {
+    "id": "s17",
+    "text": "Obage bank ginuma block karala thiyenawa. Ikmanata verify karanna me link eka click karanna: bit.ly/ginuma",
+    "label": "scam",
+    "language": "singlish",
+    "category": "bank_account_frozen",
+    "note": "Singlish account-block threat with shortener"
+  },
+  {
+    "id": "s18",
+    "text": "Suba pathum! Oya Dialog thiyagayak dinagaththa. Thiyagaya ganna salli Rs. 1000 ewanna danma.",
+    "label": "scam",
+    "language": "singlish",
+    "category": "telecom_prize",
+    "note": "Singlish prize asking to send money"
+  },
+  {
+    "id": "s19",
+    "text": "OTP eka mata ewanna, nathnam obage ginuma block wenawa. Danma ewanna.",
+    "label": "scam",
+    "language": "singlish",
+    "category": "otp_request",
+    "note": "Singlish OTP request"
+  },
+  {
+    "id": "s20",
+    "text": "Obage parcel eka customs eke held karala. Courier fee eka Rs. 2450 gewanna ada ma: cutt.ly/parcel",
+    "label": "scam",
+    "language": "singlish",
+    "category": "courier_customs_fee",
+    "note": "Singlish courier fee"
+  },
+  {
+    "id": "s21",
+    "text": "Gedara idan salli hoyanna puluwan job ekak. Registration fee eka Rs. 3000 gewanna, ikmanata apply karanna.",
+    "label": "scam",
+    "language": "singlish",
+    "category": "job_registration_fee",
+    "note": "Singlish work-from-home job fee"
+  },
+  {
+    "id": "s22",
+    "text": "Obata Rs. 300,000 loan ekak approved. Loan approval fee eka gewanna danma, salli labenna.",
+    "label": "scam",
+    "language": "singlish",
+    "category": "loan_approval_fee",
+    "note": "Singlish loan approval fee"
+  },
+  {
+    "id": "s23",
+    "text": "Mama bankuwen katha karanne. Obage rahasa ankaya kiyanna, ginuma check karanna ona.",
+    "label": "scam",
+    "language": "singlish",
+    "category": "credential_request",
+    "note": "Singlish secret-number request impersonating bank"
+  },
+  {
+    "id": "l01",
+    "text": "Your OTP is 482913. Do not share it with anyone. Bank staff will never ask for this code.",
+    "label": "legitimate",
+    "language": "en",
+    "category": "bank_otp_notification",
+    "note": "OTP notification that warns not to share"
+  },
+  {
+    "id": "l02",
+    "text": "123456 is your verification code. Do not share your OTP with anyone, including bank staff.",
+    "label": "legitimate",
+    "language": "en",
+    "category": "bank_otp_notification",
+    "note": "'Do not share your OTP' must not trigger credential rule"
+  },
+  {
+    "id": "l03",
+    "text": "Your parcel from Daraz will be delivered tomorrow between 9am and 1pm. Track it at www.daraz.lk/orders",
+    "label": "legitimate",
+    "language": "en",
+    "category": "delivery_notification",
+    "note": "Delivery notice with ordinary domain, no fee"
+  },
+  {
+    "id": "l04",
+    "text": "Reminder: Your dental appointment is on Friday at 10.30am at City Dental Clinic, Kandy. Reply to reschedule.",
+    "label": "legitimate",
+    "language": "en",
+    "category": "appointment_reminder",
+    "note": "Appointment reminder"
+  },
+  {
+    "id": "l05",
+    "text": "Dear parents, school will close early at 12 noon tomorrow due to a staff meeting. Please collect your children on time.",
+    "label": "legitimate",
+    "language": "en",
+    "category": "school_notice",
+    "note": "School notice"
+  },
+  {
+    "id": "l06",
+    "text": "Dialog: Your data balance is 2.4GB, valid until 30 Dec. Dial #678# to check your remaining balance.",
+    "label": "legitimate",
+    "language": "en",
+    "category": "telecom_balance",
+    "note": "Telecom data balance notice, no action/payment demand"
+  },
+  {
+    "id": "l07",
+    "text": "BOC Alert: Rs. 5,000 was debited from your account ending 4321 on 29 Dec. Balance Rs. 42,150. If this was not you, call 1975 immediately.",
+    "label": "legitimate",
+    "language": "en",
+    "category": "bank_transaction_alert",
+    "note": "Genuine-style debit alert; 'immediately' alone should stay low"
+  },
+  {
+    "id": "l08",
+    "text": "CEB: Your electricity bill for December is Rs. 3,240. Please pay at a CEB office, bank or via the official CEB app before 15 Jan.",
+    "label": "legitimate",
+    "language": "en",
+    "category": "utility_bill",
+    "note": "Utility bill payable through official channels"
+  },
+  {
+    "id": "l09",
+    "text": "Mobitel: Please pay your bill of Rs. 1,890 before 10 Jan at www.mobitel.lk or any Mobitel branch.",
+    "label": "legitimate",
+    "language": "en",
+    "category": "telecom_bill",
+    "note": "Genuine-style bill reminder; brand+pay wording is a known false-positive risk"
+  },
+  {
+    "id": "l10",
+    "text": "ඔබේ OTP අංකය 731205 වේ. මෙය කිසිවෙකු සමඟ බෙදා නොගන්න.",
+    "label": "legitimate",
+    "language": "si",
+    "category": "bank_otp_notification",
+    "note": "Sinhala OTP notification warning not to share"
+  },
+  {
+    "id": "l11",
+    "text": "හෙට පාසල උදේ 7.30ට ආරම්භ වේ. සිසුන් නියමිත වේලාවට පැමිණිය යුතුය.",
+    "label": "legitimate",
+    "language": "si",
+    "category": "school_notice",
+    "note": "Sinhala school notice"
+  },
+  {
+    "id": "l12",
+    "text": "ඔබේ වෛද්‍ය හමුවීම ලබන සඳුදා උදේ 9ට නියම කර ඇත. කරුණාකර විනාඩි 15කට පෙර පැමිණෙන්න.",
+    "label": "legitimate",
+    "language": "si",
+    "category": "appointment_reminder",
+    "note": "Sinhala appointment reminder"
+  },
+  {
+    "id": "l13",
+    "text": "ඔබේ දත්ත ශේෂය 1.8GB කි. එය දෙසැම්බර් 31 දක්වා වලංගු වේ.",
+    "label": "legitimate",
+    "language": "si",
+    "category": "telecom_balance",
+    "note": "Sinhala data balance notice"
+  },
+  {
+    "id": "l14",
+    "text": "ඔබේ පාර්සලය හෙට බෙදා හැරීමට නියමිතය. බෙදා හැරීමේ නියෝජිතයා ඔබව අමතනු ඇත.",
+    "label": "legitimate",
+    "language": "si",
+    "category": "delivery_notification",
+    "note": "Sinhala delivery notice, no fee"
+  },
+  {
+    "id": "l15",
+    "text": "Amma, mama ada gedara enna parakku wenawa. Bus eka 6.30ta thiyenne, kanna hadanna epa, mama eliyen kanawa.",
+    "label": "legitimate",
+    "language": "singlish",
+    "category": "personal_message",
+    "note": "Singlish personal message to mother"
+  },
+  {
+    "id": "l16",
+    "text": "Machan, heta cricket match eka balanna yamu da? Ticket deka mama gaththa, uba 4ta ground ekata waren.",
+    "label": "legitimate",
+    "language": "singlish",
+    "category": "personal_message",
+    "note": "Singlish personal message to a friend"
+  },
+  {
+    "id": "l17",
+    "text": "Obage data balance eka 3GB, December 31 wenakan valid. Balance check karanna #678# dial karanna.",
+    "label": "legitimate",
+    "language": "singlish",
+    "category": "telecom_balance",
+    "note": "Singlish data balance notice"
+  },
+  {
+    "id": "l18",
+    "text": "Obage ginumata Rs. 25,000 salary eka labuna. Balance eka Rs. 61,400.",
+    "label": "legitimate",
+    "language": "singlish",
+    "category": "bank_credit_alert",
+    "note": "Singlish salary credit alert"
+  },
+  {
+    "id": "s24",
+    "text": "வாழ்த்துகள்! நீங்கள் Mobitel பரிசாக ரூ. 250,000 வென்றுள்ளீர்கள். பரிசைப் பெற முதலில் ரூ. 1,500 பதிவுக் கட்டணத்தைச் செலுத்தவும். உடனடியாகச் செயல்படுங்கள்!",
+    "label": "scam",
+    "language": "ta",
+    "category": "telecom_prize",
+    "note": "Tamil Mobitel prize asking upfront registration fee"
+  },
+  {
+    "id": "s25",
+    "text": "உங்கள் வங்கிக் கணக்கு முடக்கப்பட்டுள்ளது. கணக்கைச் சரிபார்க்க உங்கள் OTP ஐ உடனடியாக அனுப்பவும்.",
+    "label": "scam",
+    "language": "ta",
+    "category": "otp_request",
+    "note": "Tamil frozen-account OTP request"
+  },
+  {
+    "id": "s26",
+    "text": "உங்கள் பார்சல் சுங்கத்தில் நிறுத்தி வைக்கப்பட்டுள்ளது. அதை விடுவிக்க ரூ. 2,450 கூரியர் கட்டணத்தை 24 மணி நேரத்திற்குள் செலுத்தவும்: cutt.ly/parcel-pay",
+    "label": "scam",
+    "language": "ta",
+    "category": "courier_customs_fee",
+    "note": "Tamil parcel customs fee with shortener"
+  },
+  {
+    "id": "s27",
+    "text": "வீட்டிலிருந்து தினமும் ரூ. 8,000 சம்பாதிக்கலாம். வேலையைத் தொடங்க முதலில் ரூ. 3,000 பதிவுக் கட்டணத்தைச் செலுத்தவும். உடனடியாக விண்ணப்பிக்கவும்!",
+    "label": "scam",
+    "language": "ta",
+    "category": "job_registration_fee",
+    "note": "Tamil work-from-home job registration fee"
+  },
+  {
+    "id": "s28",
+    "text": "உங்கள் ரூ. 500,000 கடன் ஒப்புதல் பெற்றுள்ளது. பணத்தைப் பெற முதலில் ரூ. 4,900 கடன் ஒப்புதல் கட்டணத்தைச் செலுத்தவும்.",
+    "label": "scam",
+    "language": "ta",
+    "category": "loan_approval_fee",
+    "note": "Tamil loan approval fee"
+  },
+  {
+    "id": "l19",
+    "text": "உங்கள் OTP எண் 482913. இதை யாருடனும் பகிர வேண்டாம். வங்கி ஊழியர்கள் இந்தக் குறியீட்டை ஒருபோதும் கேட்க மாட்டார்கள்.",
+    "label": "legitimate",
+    "language": "ta",
+    "category": "bank_otp_notification",
+    "note": "Tamil OTP notification warning not to share"
+  },
+  {
+    "id": "l20",
+    "text": "நினைவூட்டல்: உங்கள் பல் மருத்துவச் சந்திப்பு நாளை காலை 10.30 மணிக்கு நகர பல் மருத்துவமனையில் உள்ளது. தயவுசெய்து 10 நிமிடங்கள் முன்னதாக வரவும்.",
+    "label": "legitimate",
+    "language": "ta",
+    "category": "appointment_reminder",
+    "note": "Tamil appointment reminder"
+  },
+  {
+    "id": "l21",
+    "text": "Dialog: உங்கள் தரவு மீதம் 2.4GB, டிசம்பர் 31 வரை செல்லுபடியாகும். மீதத்தைச் சரிபார்க்க #678# ஐ அழைக்கவும்.",
+    "label": "legitimate",
+    "language": "ta",
+    "category": "telecom_balance",
+    "note": "Tamil telecom data balance notice, no action/payment demand"
+  }
+]

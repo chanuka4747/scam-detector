@@ -1,0 +1,247 @@
+[
+  {
+    "id": "s01",
+    "risk_category": "high",
+    "score": 70
+  },
+  {
+    "id": "s02",
+    "risk_category": "high",
+    "score": 55
+  },
+  {
+    "id": "s03",
+    "risk_category": "high",
+    "score": 80
+  },
+  {
+    "id": "s04",
+    "risk_category": "moderate",
+    "score": 45
+  },
+  {
+    "id": "s05",
+    "risk_category": "moderate",
+    "score": 45
+  },
+  {
+    "id": "s06",
+    "risk_category": "high",
+    "score": 70
+  },
+  {
+    "id": "s07",
+    "risk_category": "high",
+    "score": 80
+  },
+  {
+    "id": "s08",
+    "risk_category": "high",
+    "score": 85
+  },
+  {
+    "id": "s09",
+    "risk_category": "high",
+    "score": 50
+  },
+  {
+    "id": "s10",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "s11",
+    "risk_category": "high",
+    "score": 65
+  },
+  {
+    "id": "s12",
+    "risk_category": "high",
+    "score": 50
+  },
+  {
+    "id": "s13",
+    "risk_category": "high",
+    "score": 70
+  },
+  {
+    "id": "s14",
+    "risk_category": "high",
+    "score": 60
+  },
+  {
+    "id": "s15",
+    "risk_category": "moderate",
+    "score": 45
+  },
+  {
+    "id": "s16",
+    "risk_category": "high",
+    "score": 70
+  },
+  {
+    "id": "s17",
+    "risk_category": "high",
+    "score": 65
+  },
+  {
+    "id": "s18",
+    "risk_category": "high",
+    "score": 65
+  },
+  {
+    "id": "s19",
+    "risk_category": "high",
+    "score": 75
+  },
+  {
+    "id": "s20",
+    "risk_category": "high",
+    "score": 80
+  },
+  {
+    "id": "s21",
+    "risk_category": "high",
+    "score": 65
+  },
+  {
+    "id": "s22",
+    "risk_category": "moderate",
+    "score": 45
+  },
+  {
+    "id": "s23",
+    "risk_category": "high",
+    "score": 70
+  },
+  {
+    "id": "l01",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l02",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l03",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l04",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l05",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l06",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l07",
+    "risk_category": "low",
+    "score": 15
+  },
+  {
+    "id": "l08",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l09",
+    "risk_category": "high",
+    "score": 50
+  },
+  {
+    "id": "l10",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l11",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l12",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l13",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l14",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l15",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l16",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l17",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l18",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "s24",
+    "risk_category": "high",
+    "score": 85
+  },
+  {
+    "id": "s25",
+    "risk_category": "high",
+    "score": 75
+  },
+  {
+    "id": "s26",
+    "risk_category": "high",
+    "score": 50
+  },
+  {
+    "id": "s27",
+    "risk_category": "high",
+    "score": 65
+  },
+  {
+    "id": "s28",
+    "risk_category": "moderate",
+    "score": 30
+  },
+  {
+    "id": "l19",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l20",
+    "risk_category": "low",
+    "score": 0
+  },
+  {
+    "id": "l21",
+    "risk_category": "low",
+    "score": 0
+  }
+]
