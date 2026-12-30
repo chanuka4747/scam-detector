@@ -72,6 +72,7 @@ class SmsGuardPlugin : Plugin() {
     fun isEnabled(call: PluginCall) {
         val result = JSObject()
         result.put("enabled", SmsGuardStore.isEnabled(context))
+        result.put("notificationsRequired", android.os.Build.VERSION.SDK_INT >= 33)
         call.resolve(result)
     }
 

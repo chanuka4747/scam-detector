@@ -41,6 +41,8 @@ export default function SmsGuardPanel({ t, lang }) {
   const [permissions, setPermissions] = useState(null); // null = loading
   const [warnings, setWarnings] = useState([]);
   const [busy, setBusy] = useState(false);
+  const [showConsent, setShowConsent] = useState(false);
+  const [notificationsRequired, setNotificationsRequired] = useState(true);
   const [error, setError] = useState(false);
   // Shown after the user tried to switch on but denied the SMS permission.
   const [smsPermissionNeeded, setSmsPermissionNeeded] = useState(false);
@@ -61,6 +63,7 @@ export default function SmsGuardPanel({ t, lang }) {
       let failed = false;
       if (enabledResult.status === 'fulfilled') {
         setEnabled(Boolean(enabledResult.value?.enabled));
+        setNotificationsRequired(enabledResult.value?.notificationsRequired !== false);
       } else {
         failed = true;
         // Unblock the switch so the user can retry instead of being stuck
@@ -136,7 +139,7 @@ export default function SmsGuardPanel({ t, lang }) {
         if (
           !current ||
           current.sms !== 'granted' ||
-          current.notifications !== 'granted'
+          (notificationsRequired && current.notifications !== 'granted')
         ) {
           current = normalizePermissions(await plugin.requestPermissions());
           setPermissions(current);
@@ -202,9 +205,9 @@ export default function SmsGuardPanel({ t, lang }) {
   const anyPermissionMissing =
     permissions !== null &&
     (permissions.sms !== 'granted' ||
-      permissions.notifications !== 'granted');
+      (notificationsRequired && permissions.notifications !== 'granted'));
   const notificationsOffWhileOn =
-    isOn && permissions !== null && permissions.notifications !== 'granted';
+    isOn && notificationsRequired && permissions !== null && permissions.notifications !== 'granted';
 
   const permissionRows = [
     {
@@ -257,7 +260,7 @@ export default function SmsGuardPanel({ t, lang }) {
           aria-checked={isOn}
           aria-label={t.smsGuardToggleLabel}
           disabled={busy || enabled === null}
-          onClick={handleToggle}
+          onClick={() => enabled ? handleToggle() : setShowConsent(true)}
           className="flex min-h-[44px] shrink-0 items-center rounded-full focus:outline-none focus-visible:ring-4 focus-visible:ring-blue-500/40 disabled:cursor-not-allowed disabled:opacity-60"
         >
           <span
@@ -279,7 +282,7 @@ export default function SmsGuardPanel({ t, lang }) {
 
       {/* Permission status */}
       <ul className="mt-3 space-y-2.5">
-        {permissionRows.map((row) => {
+        {permissionRows.filter((row) => notificationsRequired || row.key !== 'notifications').map((row) => {
           const granted = row.state === 'granted';
           return (
             <li
@@ -317,13 +320,37 @@ export default function SmsGuardPanel({ t, lang }) {
       {anyPermissionMissing && (
         <button
           type="button"
-          onClick={handleGrantPermissions}
+          onClick={() => setShowConsent(true)}
           disabled={busy}
           className="btn-soft mt-3 min-h-[44px]"
         >
           <Icon name="shieldCheck" className="h-5 w-5" />
           {t.smsGuardGrantPermissions}
         </button>
+      )}
+
+      {showConsent && (
+        <dialog
+          ref={(element) => { if (element && !element.open) element.showModal(); }}
+          onCancel={() => setShowConsent(false)}
+          aria-labelledby="sms-consent-title"
+          className="m-auto w-[90%] max-w-md rounded-2xl bg-white p-6 text-slate-900 backdrop:bg-black/50 dark:bg-slate-900 dark:text-white"
+        >
+          <h3 id="sms-consent-title" className="section-title">{t.smsGuardTitle}</h3>
+          <p className="my-5 leading-relaxed">{t.smsGuardDisclosure}</p>
+          <div className="flex flex-wrap justify-end gap-2">
+            <button type="button" className="btn-ghost" onClick={() => setShowConsent(false)}>
+              {t.smsGuardCancel}
+            </button>
+            <button type="button" className="btn-primary" onClick={() => {
+              setShowConsent(false);
+              if (enabled) handleGrantPermissions();
+              else handleToggle();
+            }}>
+              {t.smsGuardAgree}
+            </button>
+          </div>
+        </dialog>
       )}
 
       {smsPermissionNeeded && (

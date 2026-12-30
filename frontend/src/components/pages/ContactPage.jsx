@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import Icon from '../icons.jsx';
 import { PageHeader } from './shared.jsx';
-import { CONTACT_EMAIL, CONTACT_PHONE } from '../appInfo.js';
+import { CONTACT_EMAIL } from '../appInfo.js';
 
 // Contact page. The form deliberately does NOT post to the backend
 // /feedback endpoint: that schema requires a 1-5 star rating
@@ -26,8 +26,6 @@ export default function ContactPage({ t }) {
       value: CONTACT_EMAIL,
       href: `mailto:${CONTACT_EMAIL}`,
     },
-    // Placeholder phone contains "XX", so it is shown as text, not a tel: link.
-    { icon: 'phone', label: t.contactPhoneLabel, value: CONTACT_PHONE },
     { icon: 'mapPin', label: t.contactLocationLabel, value: t.contactLocationValue },
   ];
 
@@ -119,10 +117,6 @@ export default function ContactPage({ t }) {
             </li>
           ))}
         </ul>
-        <p className="mt-4 flex items-start gap-2 rounded-2xl bg-amber-50 p-3.5 text-sm leading-relaxed text-amber-900 ring-1 ring-inset ring-amber-300/70 dark:bg-amber-500/10 dark:text-amber-200 dark:ring-amber-400/30">
-          <Icon name="alertTriangle" className="mt-0.5 h-4 w-4 shrink-0" />
-          {t.contactPlaceholderNote}
-        </p>
       </section>
 
       <section

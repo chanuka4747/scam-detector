@@ -115,6 +115,9 @@ export const translations = {
     smsGuardGranted: 'Granted',
     smsGuardNotGranted: 'Not granted',
     smsGuardGrantPermissions: 'Grant permissions',
+    smsGuardCancel: 'Cancel',
+    smsGuardAgree: 'Allow SMS checks',
+    smsGuardDisclosure: 'Scam Detector will read new incoming SMS messages and sender details in the background, even when the app is closed, to detect scams. Checks run on this phone. For suspicious messages, the app stores the sender, time, score and a short masked snippet locally and can show an alert. You can turn this off and clear warnings in History.',
     smsGuardSmsPermissionNeeded:
       'SMS permission is required for auto-detection, so it stays off. Grant the SMS permission to turn it on.',
     smsGuardNotificationsOffNote:
@@ -191,11 +194,8 @@ export const translations = {
       'Questions, feedback or a scam message you think we should know about? Get in touch using the details below, or send us a message with the form.',
     contactDetailsTitle: 'Contact details',
     contactEmailLabel: 'Email',
-    contactPhoneLabel: 'Phone',
     contactLocationLabel: 'Location',
     contactLocationValue: 'Sri Lanka',
-    contactPlaceholderNote:
-      'Note: the phone number above is a placeholder and can be replaced with a real number.',
     contactFormTitle: 'Send us a message',
     contactFormNote:
       'This form does not store anything. Pressing the button opens your email app with the message ready — you review it and press send yourself.',
@@ -226,10 +226,12 @@ export const translations = {
         body: 'For offline and Android-app analysis, raw messages and screenshots are never stored and never uploaded. Screenshot text is read on your device (OCR); the image itself is not saved or sent anywhere.',
       },
       {
+        serverOnly: true,
         title: 'Online analysis',
         body: 'When you are online, the message text you submit is sent to the project backend only so it can be analyzed. It is not stored, logged as message content, or shared with anyone.',
       },
       {
+        serverOnly: true,
         title: 'Feedback',
         body: 'If you rate a result, your star rating and optional comment are stored so the detection rules can be improved. Feedback is not linked to your identity, and the message you checked is not stored with it.',
       },
@@ -468,6 +470,9 @@ export const translations = {
     smsGuardGranted: 'අවසර දී ඇත',
     smsGuardNotGranted: 'අවසර දී නැත',
     smsGuardGrantPermissions: 'අවසර දෙන්න',
+    smsGuardCancel: 'අවලංගු කරන්න',
+    smsGuardAgree: 'SMS පරීක්ෂාවට ඉඩ දෙන්න',
+    smsGuardDisclosure: 'වංචා හඳුනාගැනීමට Scam Detector යෙදුම වසා තිබෙන විටත් අලුතින් ලැබෙන SMS පණිවිඩ සහ යවන්නාගේ තොරතුරු පසුබිමින් කියවයි. පරීක්ෂාව මෙම දුරකථනයේම සිදුවේ. සැක සහිත පණිවිඩවල යවන්නා, වේලාව, ලකුණු සහ කොටසක් ආවරණය කළ කෙටි උපුටනයක් දුරකථනයේ තබා අනතුරු ඇඟවීමක් පෙන්විය හැක. ඉතිහාසය තුළ මෙය අක්‍රිය කර අනතුරු ඇඟවීම් ඉවත් කළ හැක.',
     smsGuardSmsPermissionNeeded:
       'ස්වයංක්‍රීය පරීක්ෂාව සඳහා SMS අවසරය අත්‍යවශ්‍ය බැවින් එය අක්‍රියව පවතී. එය ක්‍රියාත්මක කිරීමට SMS අවසරය දෙන්න.',
     smsGuardNotificationsOffNote:
@@ -543,11 +548,8 @@ export const translations = {
       'ප්‍රශ්න, ප්‍රතිචාර හෝ අප දැන ගත යුතු යැයි ඔබ සිතන වංචා පණිවිඩයක් තිබේද? පහත විස්තර භාවිතා කර අප අමතන්න, නැතහොත් ආකෘතියෙන් අපට පණිවිඩයක් එවන්න.',
     contactDetailsTitle: 'සම්බන්ධතා විස්තර',
     contactEmailLabel: 'විද්‍යුත් තැපෑල',
-    contactPhoneLabel: 'දුරකථනය',
     contactLocationLabel: 'ස්ථානය',
     contactLocationValue: 'ශ්‍රී ලංකාව',
-    contactPlaceholderNote:
-      'සටහන: ඉහත දුරකථන අංකය තාවකාලික එකකි. එය සැබෑ අංකයකින් ප්‍රතිස්ථාපනය කළ හැක.',
     contactFormTitle: 'අපට පණිවිඩයක් එවන්න',
     contactFormNote:
       'මෙම ආකෘතිය කිසිවක් ගබඩා නොකරයි. බොත්තම එබූ විට පණිවිඩය සූදානම් කර ඔබේ විද්‍යුත් තැපැල් යෙදුම විවෘත වේ — එය පරීක්ෂා කර ඔබම යවන්න.',
@@ -578,10 +580,12 @@ export const translations = {
         body: 'අන්තර්ජාලය නොමැතිව සහ Android යෙදුමෙන් විශ්ලේෂණය කිරීමේදී, මුල් පණිවිඩ සහ තිර රූප කිසිවිටෙක ගබඩා කරනු හෝ උඩුගත කරනු නොලැබේ. තිර රූපයේ පෙළ ඔබේ උපාංගයේදීම කියවනු ලැබේ (OCR); රූපයම සුරකිනු හෝ කොතැනකටවත් යවනු නොලැබේ.',
       },
       {
+        serverOnly: true,
         title: 'අන්තර්ජාලය හරහා විශ්ලේෂණය',
         body: 'ඔබ අන්තර්ජාලයට සම්බන්ධ වී සිටින විට, ඔබ ඉදිරිපත් කරන පණිවිඩයේ පෙළ ව්‍යාපෘතියේ සේවාදායකයට යවනුයේ එය විශ්ලේෂණය කළ හැකි වන පරිදි පමණි. එය ගබඩා කරනු, පණිවිඩ අන්තර්ගතය ලෙස සටහන් කරනු, හෝ කිසිවෙකු සමඟ බෙදා ගනු නොලැබේ.',
       },
       {
+        serverOnly: true,
         title: 'ප්‍රතිචාර',
         body: 'ඔබ ප්‍රතිඵලයකට ලකුණු දුන්නේ නම්, හඳුනාගැනීමේ නීති වැඩි දියුණු කළ හැකි වන පරිදි ඔබේ තරු ලකුණු සහ අත්‍යවශ්‍ය නොවන අදහස ගබඩා කරනු ලැබේ. ප්‍රතිචාරය ඔබේ අනන්‍යතාවයට සම්බන්ධ කරනු නොලැබේ, තවද ඔබ පරීක්ෂා කළ පණිවිඩය එය සමඟ ගබඩා කරනු නොලැබේ.',
       },
@@ -824,6 +828,9 @@ export const translations = {
     smsGuardGranted: 'வழங்கப்பட்டது',
     smsGuardNotGranted: 'வழங்கப்படவில்லை',
     smsGuardGrantPermissions: 'அனுமதிகளை வழங்கவும்',
+    smsGuardCancel: 'ரத்துசெய்',
+    smsGuardAgree: 'SMS சரிபார்ப்பை அனுமதி',
+    smsGuardDisclosure: 'மோசடிகளை அடையாளம் காண, செயலி மூடப்பட்டிருந்தாலும் Scam Detector புதிதாக வரும் SMS செய்திகளையும் அனுப்புநர் விவரங்களையும் பின்னணியில் படிக்கும். சரிபார்ப்பு இந்தத் தொலைபேசியிலேயே நடைபெறும். சந்தேகமான செய்திகளின் அனுப்புநர், நேரம், மதிப்பெண் மற்றும் மறைக்கப்பட்ட சிறு பகுதியைச் சேமித்து எச்சரிக்கையைக் காட்டலாம். வரலாற்றில் இதை அணைத்து எச்சரிக்கைகளை அழிக்கலாம்.',
     smsGuardSmsPermissionNeeded:
       'தானியங்கு கண்டறிதலுக்கு SMS அனுமதி தேவை, எனவே அது அணைக்கப்பட்டே இருக்கும். அதை இயக்க SMS அனுமதியை வழங்கவும்.',
     smsGuardNotificationsOffNote:
@@ -902,11 +909,8 @@ export const translations = {
       'கேள்விகள், கருத்து அல்லது நாங்கள் அறிய வேண்டும் என்று நீங்கள் நினைக்கும் மோசடிச் செய்தி உள்ளதா? கீழே உள்ள விவரங்களைப் பயன்படுத்தித் தொடர்பு கொள்ளவும் அல்லது படிவத்தின் மூலம் எங்களுக்குச் செய்தி அனுப்பவும்.',
     contactDetailsTitle: 'தொடர்பு விவரங்கள்',
     contactEmailLabel: 'மின்னஞ்சல்',
-    contactPhoneLabel: 'தொலைபேசி',
     contactLocationLabel: 'இடம்',
     contactLocationValue: 'இலங்கை',
-    contactPlaceholderNote:
-      'குறிப்பு: மேலே உள்ள தொலைபேசி எண் ஒரு இடப்பெயர்வு; அதை உண்மையான எண்ணால் மாற்றலாம்.',
     contactFormTitle: 'எங்களுக்குச் செய்தி அனுப்பவும்',
     contactFormNote:
       'இந்தப் படிவம் எதையும் சேமிக்காது. பொத்தானை அழுத்தினால் செய்தி தயாராக உங்கள் மின்னஞ்சல் செயலி திறக்கும் — அதைச் சரிபார்த்து நீங்களே அனுப்பவும்.',
@@ -937,10 +941,12 @@ export const translations = {
         body: 'ஆஃப்லைன் மற்றும் Android செயலிப் பகுப்பாய்வுக்கு, மூலச் செய்திகளும் ஸ்கிரீன்ஷாட்களும் ஒருபோதும் சேமிக்கப்படுவதில்லை அல்லது பதிவேற்றப்படுவதில்லை. ஸ்கிரீன்ஷாட் உரை உங்கள் சாதனத்தில் படிக்கப்படுகிறது (OCR); படம் சேமிக்கப்படுவதில்லை அல்லது எங்கும் அனுப்பப்படுவதில்லை.',
       },
       {
+        serverOnly: true,
         title: 'ஆன்லைன் பகுப்பாய்வு',
         body: 'நீங்கள் ஆன்லைனில் இருக்கும்போது, நீங்கள் சமர்ப்பிக்கும் செய்தி உரை பகுப்பாய்வு செய்யப்படுவதற்காக மட்டுமே திட்டப் பின்தளத்திற்கு அனுப்பப்படுகிறது. அது சேமிக்கப்படுவதில்லை, செய்தி உள்ளடக்கமாகப் பதிவு செய்யப்படுவதில்லை அல்லது யாருடனும் பகிரப்படுவதில்லை.',
       },
       {
+        serverOnly: true,
         title: 'கருத்து',
         body: 'ஒரு முடிவை நீங்கள் மதிப்பிட்டால், கண்டறிதல் விதிகளை மேம்படுத்த உங்கள் நட்சத்திர மதிப்பீடும் விருப்பக் கருத்தும் சேமிக்கப்படும். கருத்து உங்கள் அடையாளத்துடன் இணைக்கப்படுவதில்லை, நீங்கள் சரிபார்த்த செய்தி அதனுடன் சேமிக்கப்படுவதில்லை.',
       },
