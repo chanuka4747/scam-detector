@@ -1,5 +1,7 @@
 # Scam Detector
 
+**[Open the web app](https://chanuka4747.github.io/scam-detector/)** · The hosted app checks messages on your device. Server feedback and admin controls require a separate FastAPI deployment.
+
 **[Download the Android APK](https://github.com/chanuka4747/scam-detector/releases/download/v1.0.0-debug/Scam-Detector-v1.0.0-debug.apk)**
 
 This debug build requires Android 8.0 or later. Open the downloaded file on

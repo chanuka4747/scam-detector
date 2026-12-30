@@ -20,6 +20,7 @@
   "private": true,
   "scripts": {
     "build": "vite build",
+    "build:pages": "vite build --mode pages --outDir dist/pages",
     "dev": "vite",
     "preview": "vite preview",
     "check-parity": "node scripts/check-parity.mjs",

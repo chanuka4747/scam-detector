@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import HighlightedText from './HighlightedText.jsx';
 import FeedbackForm from './FeedbackForm.jsx';
+import { localOnly } from '../api.js';
 import Icon, { categoryIcon } from './icons.jsx';
 import { indicatorCategoryLabel } from '../i18n.js';
 
@@ -273,7 +274,7 @@ export default function ResultCard({ result, analyzedText, lang, t, onNewCheck }
         {result[`disclaimer_${lang}`] || result.disclaimer || t.defaultDisclaimer}
       </p>
 
-      <FeedbackForm t={t} />
+      {!localOnly && <FeedbackForm t={t} />}
     </section>
   );
 }

@@ -17,7 +17,7 @@ import { Capacitor } from '@capacitor/core';
 // to a backend explicitly configured for the Android build.
 const native = Capacitor.isNativePlatform();
 const apiBase = native ? import.meta.env.VITE_ANDROID_API_URL?.replace(/\/+$/, '') : '';
-const localOnly = native && !apiBase;
+export const localOnly = import.meta.env.MODE === 'pages' || (native && !apiBase);
 
 const ANALYZE_TIMEOUT_MS = 6000;
 

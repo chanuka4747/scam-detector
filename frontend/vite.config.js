@@ -9,7 +9,8 @@ const backend = 'http://localhost:8000';
 // The service worker precaches the app shell so the installed app opens
 // offline; analysis then falls back to the on-device detector
 // (src/detector/detector.js). API calls are never cached.
-export default defineConfig({
+export default defineConfig(({ mode }) => ({
+  base: mode === 'pages' ? '/scam-detector/' : '/',
   plugins: [
     react(),
     VitePWA({
@@ -21,8 +22,8 @@ export default defineConfig({
         description:
           'Check suspicious Sinhala, Tamil and English messages before you act. Trilingual, explainable, works offline on your device.',
         lang: 'en',
-        start_url: '/',
-        scope: '/',
+        start_url: './',
+        scope: './',
         display: 'standalone',
         orientation: 'portrait',
         theme_color: '#ffffff',
@@ -41,7 +42,7 @@ export default defineConfig({
       workbox: {
         globPatterns: ['**/*.{js,css,html,png,svg,ico}'],
         maximumFileSizeToCacheInBytes: 4 * 1024 * 1024,
-        navigateFallback: '/index.html',
+        navigateFallback: 'index.html',
         // Never serve the SPA shell (or a cache) for API calls.
         navigateFallbackDenylist: [/^\/(analyze|extract|feedback|admin|health)/],
         runtimeCaching: [
@@ -80,4 +81,4 @@ export default defineConfig({
       '/health': backend,
     },
   },
-});
+}));
