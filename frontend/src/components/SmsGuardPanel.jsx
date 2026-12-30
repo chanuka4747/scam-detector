@@ -6,7 +6,7 @@ import { getSmsGuardPlugin, isSmsGuardNative } from '../smsGuard.js';
 // - Native Android app (Capacitor): full panel — enable/disable switch,
 //   SMS + notification permission status, and the auto-detected warnings
 //   list, all backed by the native SmsGuard plugin (see src/smsGuard.js).
-// - Web/PWA: compact note only; the plugin is never called.
+// - Web and manual Android builds have no SMS plugin.
 //
 // Privacy: checking happens on-device in the native layer. Nothing is
 // uploaded, and warnings keep only sender, time, risk and a masked
@@ -196,7 +196,6 @@ export default function SmsGuardPanel({ t, lang }) {
     }
   }
 
-  // Web/PWA: compact note, no plugin calls.
   if (!native) return null;
 
   const isOn = enabled === true;

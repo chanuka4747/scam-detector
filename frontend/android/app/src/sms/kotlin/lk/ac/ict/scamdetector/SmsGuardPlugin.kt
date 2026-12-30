@@ -6,6 +6,7 @@ import com.getcapacitor.JSObject
 import com.getcapacitor.Plugin
 import com.getcapacitor.PluginCall
 import com.getcapacitor.PluginMethod
+import com.getcapacitor.PermissionState
 import com.getcapacitor.annotation.CapacitorPlugin
 import com.getcapacitor.annotation.Permission
 
@@ -57,6 +58,10 @@ class SmsGuardPlugin : Plugin() {
             return
         }
         val enabledValue: Boolean = enabled
+        if (enabledValue && getPermissionState("sms") != PermissionState.GRANTED) {
+            call.reject("SMS permission is required")
+            return
+        }
         SmsGuardStore.setEnabled(context, enabledValue)
         val result = JSObject()
         result.put("enabled", enabledValue)

@@ -7,6 +7,7 @@ import ScreenshotUpload from './components/ScreenshotUpload.jsx';
 import InstallPrompt from './components/InstallPrompt.jsx';
 import HistoryPanel from './components/HistoryPanel.jsx';
 import SmsGuardPanel from './components/SmsGuardPanel.jsx';
+import { isSmsGuardNative } from './smsGuard.js';
 import Icon from './components/icons.jsx';
 import { TopNav, BottomNav } from './components/AppNav.jsx';
 import AboutPage from './components/pages/AboutPage.jsx';
@@ -310,6 +311,17 @@ export default function App() {
               {t.homeTitle}
             </h1>
             <p className="mt-3 text-slate-600 dark:text-slate-300">{t.homeHint}</p>
+
+            {isSmsGuardNative() && (
+              <button
+                type="button"
+                className="btn-ghost mt-4"
+                onClick={() => navigate('history')}
+              >
+                <Icon name="shieldCheck" className="h-5 w-5" />
+                {t.smsGuardTitle}
+              </button>
+            )}
 
             {!online && (
               <p role="status" className="mt-6 flex items-center gap-2 font-medium text-slate-700 dark:text-slate-200">

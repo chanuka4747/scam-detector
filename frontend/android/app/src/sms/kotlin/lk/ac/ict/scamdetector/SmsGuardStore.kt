@@ -1,6 +1,8 @@
 package lk.ac.ict.scamdetector
 
+import android.Manifest
 import android.content.Context
+import android.content.pm.PackageManager
 import android.content.SharedPreferences
 import java.util.regex.Pattern
 import org.json.JSONArray
@@ -37,7 +39,9 @@ object SmsGuardStore {
     // ------------------------------------------------------------------
 
     fun isEnabled(context: Context): Boolean =
-        prefs(context).getBoolean(KEY_ENABLED, false)
+        prefs(context).getBoolean(KEY_ENABLED, false) &&
+            context.checkSelfPermission(Manifest.permission.RECEIVE_SMS) ==
+            PackageManager.PERMISSION_GRANTED
 
     fun setEnabled(context: Context, enabled: Boolean) {
         prefs(context).edit().putBoolean(KEY_ENABLED, enabled).apply()

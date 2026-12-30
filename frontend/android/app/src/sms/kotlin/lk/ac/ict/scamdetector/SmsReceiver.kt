@@ -169,7 +169,7 @@ class SmsReceiver : BroadcastReceiver() {
                 .setStyle(Notification.BigTextStyle().bigText(body))
                 .setContentIntent(pendingIntent)
                 .setAutoCancel(true)
-                .setPriority(Notification.PRIORITY_HIGH)
+                .setVisibility(Notification.VISIBILITY_PRIVATE)
                 .setCategory(Notification.CATEGORY_MESSAGE)
                 .build()
 
